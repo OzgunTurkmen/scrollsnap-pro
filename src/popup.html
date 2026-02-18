@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScrollSnap Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">ScrollSnap Pro</h1>
+
+    <!-- Main capture button -->
+    <button id="btnCapture" class="btn-primary">Full Page Screenshot</button>
+
+    <!-- Countdown overlay -->
+    <div id="countdownOverlay" class="countdown-overlay hidden">
+      <span id="countdownNumber" class="countdown-number">3</span>
+    </div>
+
+    <!-- Status area -->
+    <div id="statusArea" class="status-area hidden">
+      <div id="statusMessage" class="status-message"></div>
+      <div id="progressBar" class="progress-bar hidden">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <button id="btnAbort" class="btn-abort hidden">Cancel</button>
+    </div>
+
+    <!-- Settings panel -->
+    <details class="settings-panel" open>
+      <summary>Settings</summary>
+
+      <!-- Filename prefix -->
+      <div class="setting-row">
+        <label for="filenamePrefix">Filename prefix</label>
+        <input type="text" id="filenamePrefix" value="fullpage" maxlength="64" />
+      </div>
+
+      <!-- Add timestamp -->
+      <div class="setting-row">
+        <label for="addTimestamp">Add timestamp</label>
+        <input type="checkbox" id="addTimestamp" checked />
+      </div>
+
+      <!-- Delay -->
+      <div class="setting-row">
+        <label for="delay">Delay before capture</label>
+        <select id="delay">
+          <option value="0" selected>No delay</option>
+          <option value="3">3 seconds</option>
+          <option value="5">5 seconds</option>
+        </select>
+      </div>
+
+      <!-- Hide sticky elements -->
+      <div class="setting-row">
+        <label for="hideStickyElements">Hide sticky headers/footers</label>
+        <input type="checkbox" id="hideStickyElements" checked />
+      </div>
+
+      <!-- Output format -->
+      <div class="setting-row">
+        <label for="format">Output format</label>
+        <select id="format">
+          <option value="png" selected>PNG</option>
+          <option value="jpeg">JPEG</option>
+        </select>
+      </div>
+
+      <!-- Quality (JPEG only) -->
+      <div class="setting-row" id="qualityRow">
+        <label for="quality">JPEG quality: <span id="qualityValue">92</span></label>
+        <input type="range" id="quality" min="50" max="100" value="92" />
+      </div>
+
+      <!-- Scale -->
+      <div class="setting-row">
+        <label for="scale">Scale</label>
+        <select id="scale">
+          <option value="1" selected>1x</option>
+          <option value="2">2x</option>
+        </select>
+      </div>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

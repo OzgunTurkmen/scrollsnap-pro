@@ -1,0 +1,219 @@
+/* ============================================================
+ * ScrollSnap Pro – Popup Styles
+ * ============================================================ */
+
+:root {
+  --bg: #1e1e2e;
+  --bg2: #282840;
+  --fg: #cdd6f4;
+  --fg-dim: #9399b2;
+  --accent: #89b4fa;
+  --accent-hover: #74c7ec;
+  --danger: #f38ba8;
+  --success: #a6e3a1;
+  --warning: #f9e2af;
+  --border: #45475a;
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.container {
+  padding: 16px;
+}
+
+/* ── Title ─────────────────────────────────────────── */
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+/* ── Primary button ────────────────────────────────── */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Abort button ──────────────────────────────────── */
+.btn-abort {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 0;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--danger);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-abort:hover {
+  background: rgba(243, 139, 168, 0.15);
+}
+
+/* ── Countdown ─────────────────────────────────────── */
+.countdown-overlay {
+  text-align: center;
+  padding: 12px 0;
+}
+.countdown-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.9); }
+}
+
+/* ── Status area ───────────────────────────────────── */
+.status-area {
+  margin-top: 12px;
+  padding: 10px;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.status-message {
+  font-size: 12px;
+  color: var(--fg);
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+.status-message.error {
+  color: var(--danger);
+}
+.status-message.warning {
+  color: var(--warning);
+}
+.status-message.success {
+  color: var(--success);
+}
+
+/* ── Progress bar ──────────────────────────────────── */
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* ── Settings panel ────────────────────────────────── */
+.settings-panel {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.settings-panel summary {
+  padding: 8px 12px;
+  background: var(--bg2);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  color: var(--fg-dim);
+  letter-spacing: 0.3px;
+}
+.settings-panel summary:hover {
+  color: var(--fg);
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  gap: 8px;
+}
+.setting-row label {
+  font-size: 12px;
+  color: var(--fg-dim);
+  flex-shrink: 0;
+}
+
+/* Input styles */
+.setting-row input[type="text"] {
+  width: 110px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12px;
+}
+.setting-row input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.setting-row select {
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 12px;
+}
+.setting-row select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.setting-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.setting-row input[type="range"] {
+  width: 100px;
+  accent-color: var(--accent);
+}
+
+/* ── Utility ───────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
